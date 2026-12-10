@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Echo Cavern</title>
+  <style>
+    :root { --glow:#d8c5ff; --amber:#df9a43; --ink:#08070d; }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; min-height:100vh; overflow:hidden; color:#f3eee8;
+      font-family:Georgia, ' Pegasus ', serif;
+      background-image:url("./Background.jpg");
+      background-position:center;
+      background-repeat:no-repeat;
+      background-size:cover;
+    }
+    body::before {
+      content:""; position:absolute; inset:0;
+      background:linear-gradient(180deg,rgba(5,5,9,.08),rgba(5,5,9,.32));
+      pointer-events:none;
+    }
+    .cave { position:relative; width:100vw; height:100vh; }
+    .backdrop { position:absolute; inset:0; background:linear-gradient(180deg,transparent 40%,rgba(3,3,8,.7)); }
+    .vault {
+      position:absolute; left:50%; bottom:-18vh; width:min(82vw,950px); height:78vh; transform:translateX(-50%);
+      border-radius:48% 48% 8% 8% / 38% 38% 5% 5%;
+      border:18px solid #090911; border-bottom-width:70px;
+      box-shadow:0 -10px 0 #171524, inset 0 25px 70px #000, 0 0 100px #171326;
+    }
+    .vault::before,.vault::after {
+      content:""; position:absolute; bottom:-70px; width:28vw; height:62vh;
+      border-radius:48% 48% 0 0; border:14px solid #090911;
+      box-shadow:inset 0 15px 35px #000, 0 0 40px #08070e;
+      background:#0b0a12;
+    }
+    .vault::before { left:-24vw; transform:rotate(-10deg); }
+    .vault::after { right:-24vw; transform:rotate(10deg); }
+    .roof-drops span { position:absolute; top:-4px; width:12px; height:75px; background:#08070d; border-radius:0 0 60% 60%; }
+    .roof-drops span:nth-child(1){left:12%;height:58px}.roof-drops span:nth-child(2){left:21%;height:110px}.roof-drops span:nth-child(3){left:29%;height:42px}.roof-drops span:nth-child(4){left:39%;height:82px}.roof-drops span:nth-child(5){left:58%;height:48px}.roof-drops span:nth-child(6){left:68%;height:120px}.roof-drops span:nth-child(7){left:79%;height:65px}.roof-drops span:nth-child(8){left:88%;height:95px}
+    .ground { position:absolute; left:-10%; bottom:-9%; width:120%; height:30%; background:linear-gradient(155deg,#14131d 0 35%,#08080d 36% 70%,#111019); clip-path:polygon(0 43%,12% 30%,24% 45%,38% 19%,51% 38%,64% 25%,78% 43%,90% 20%,100% 38%,100% 100%,0 100%); }
+    .ground::after { content:""; position:absolute; left:22%; right:20%; bottom:8%; height:18%; border-radius:50%; background:#211c27; filter:blur(12px); }
+    .hero { position:absolute; z-index:5; left:50%; bottom:7%; width:min(24vw,240px); height:min(30vh,280px); transform:translateX(-50%); filter:drop-shadow(0 16px 18px rgba(0,0,0,.78)); }
+    .hero::after { content:""; position:absolute; z-index:-1; left:12%; right:12%; bottom:1%; height:18%; border-radius:50%; background:rgba(216,197,255,.12); filter:blur(14px); }
+    .hero-character { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; object-position:center bottom; border-radius:42% 42% 8% 8%; filter:sepia(.16) hue-rotate(218deg) saturate(.72) contrast(1.08) brightness(.72) drop-shadow(0 0 12px rgba(216,197,255,.18)); mask-image:linear-gradient(to bottom,#000 72%,rgba(0,0,0,.92) 88%,transparent 100%); }
+    .head { position:absolute; z-index:3; left:8px; top:22px; width:43px; height:50px; border-radius:48% 48% 42% 42%; background:#bbb0a7; box-shadow:0 0 22px 10px rgba(216,197,255,.08); }
+    .head::after { content:""; position:absolute; right:-10px; top:24px; width:26px; height:2px; background:linear-gradient(90deg,#776f7a,transparent); transform:rotate(-6deg); }
+    .hair { position:absolute; inset:-8px 5px 20px -7px; border-radius:65% 60% 35% 35%; background:#2b2630; clip-path:polygon(0 0,100% 0,92% 64%,67% 48%,51% 100%,33% 55%,8% 79%); }
+    .body { position:absolute; z-index:2; left:43px; top:25px; width:84px; height:67px; background:#51495b; clip-path:polygon(0 20%,68% 0,100% 18%,92% 82%,64% 100%,18% 88%,0 62%); }
+    .cape { position:absolute; z-index:1; left:34px; top:19px; width:112px; height:88px; background:#393347; clip-path:polygon(8% 12%,65% 0,100% 28%,91% 54%,100% 68%,82% 78%,87% 100%,54% 87%,38% 100%,28% 82%,0 92%,6% 61%,0 45%); filter:drop-shadow(0 7px 5px rgba(0,0,0,.7)); }
+    .cape::after { content:""; position:absolute; right:18px; bottom:-5px; width:18px; height:29px; background:#08070d; clip-path:polygon(0 0,100% 0,72% 100%,48% 62%,21% 100%); }
+    .legs { position:absolute; z-index:2; left:111px; bottom:0; width:58px; height:56px; border-left:13px solid #201d28; border-bottom:10px solid #201d28; border-right:13px solid #201d28; transform:skewX(-18deg); }
+    .sword { position:absolute; z-index:-1; right:-38px; top:16px; width:9px; height:86px; background:linear-gradient(90deg,#5f5a68,#d9d3e6,#777180); transform:rotate(68deg); transform-origin:bottom; border-radius:70% 70% 2px 2px; box-shadow:0 0 14px rgba(216,197,255,.24); }
+    .sword::before { content:""; position:absolute; bottom:-14px; left:-15px; width:39px; height:24px; background:#77717f; clip-path:polygon(100% 0,100% 100%,62% 82%,0 100%,12% 54%,0 8%,58% 22%); }
+    .sword::after { content:""; position:absolute; bottom:-20px; left:-4px; width:17px; height:11px; background:#9b7646; border-radius:2px; }
+    .light { position:absolute; z-index:2; left:50%; bottom:11%; width:420px; height:210px; transform:translateX(-50%); background:radial-gradient(ellipse at center,rgba(202,188,255,.12),transparent 65%); filter:blur(8px); }
+    .moth { position:absolute; z-index:4; width:7px; height:7px; border-radius:50%; background:#d7c8ff; box-shadow:0 0 12px 4px #a99ad8; }
+    .m1{left:28%;top:35%;animation:bob 4s ease-in-out infinite}.m2{left:70%;top:28%;animation:bob 5s ease-in-out -2s infinite}.m3{left:62%;top:58%;animation:bob 3.5s ease-in-out -1s infinite}
+    @keyframes bob { 50%{transform:translate(12px,-18px)} }
+    .title { position:absolute; z-index:10; top:50%; left:50%; transform:translate(-50%, -50%); text-align:center; filter:drop-shadow(0 18px 22px rgba(0,0,0,.88)); }
+    .title h1 { margin:0; font-size:clamp(38px,6vw,82px); line-height:.82; letter-spacing:.08em; text-transform:uppercase; color:#ece5f3; text-shadow:0 2px 0 #777087,0 8px 24px #000,0 0 32px rgba(189,170,232,.22); }
+    .title p { margin:18px 0 24px 5px; color:#b0a6bd; letter-spacing:.32em; font-size:12px; text-transform:uppercase; text-shadow:0 2px 8px #000; }
+    .start-game { position:relative; display:inline-block; min-width:170px; padding:15px 24px 13px; border:1px solid #a99abc; border-radius:2px; background:linear-gradient(180deg,rgba(28,24,38,.96),rgba(7,7,12,.98)); color:#eee7f4; font-family:Georgia, ' Pegasus ', serif; font-size:clamp(19px,3vw,41px); font-weight:700; line-height:.82; letter-spacing:.12em; text-transform:uppercase; text-shadow:0 2px 12px #000; cursor:pointer; box-shadow:inset 0 0 18px rgba(216,197,255,.08),inset 0 -4px 10px rgba(0,0,0,.7),0 0 0 4px rgba(8,7,13,.72),0 0 24px rgba(216,197,255,.16),0 10px 28px rgba(0,0,0,.7); transition:color .25s,background .25s,box-shadow .25s,transform .25s; }
+    .start-game::before,.start-game::after { content:"◆"; position:absolute; top:50%; color:#756a88; font-size:8px; transform:translateY(-50%); }
+    .start-game::before { left:9px; }.start-game::after { right:9px; }
+    .start-game:hover { background:linear-gradient(180deg,#d8c5ff,#8f7da8); color:#08070d; border-color:#eee8ff; transform:translateY(-2px); box-shadow:inset 0 0 12px rgba(255,255,255,.35),0 0 0 4px rgba(8,7,13,.72),0 0 36px rgba(216,197,255,.48),0 14px 32px rgba(0,0,0,.82); text-shadow:0 1px 0 rgba(255,255,255,.5); }
+    .start-game:focus-visible { outline:2px solid #d8c5ff; outline-offset:7px; }
+    .controls { position:absolute; z-index:10; right:5%; bottom:5%; color:#aaa1b5; font-size:11px; letter-spacing:.18em; text-transform:uppercase; text-shadow:0 2px 8px #000; }
+    .controls b { display:inline-grid; place-items:center; width:28px; height:28px; margin:0 4px; border:1px solid #675d74; border-radius:3px; background:rgba(12,10,18,.78); color:#e5deed; box-shadow:inset 0 0 8px rgba(216,197,255,.08),0 3px 10px rgba(0,0,0,.55); }
+
+    .health-bar { display:none; position:absolute; z-index:20; top:5%; right:5%; width:180px; color:#dcd5e6; font-size:11px; letter-spacing:.18em; text-transform:uppercase; text-shadow:0 2px 8px #000; }
+    .health-bar span { display:block; margin-bottom:7px; }
+    .health-track { height:12px; padding:2px; border:1px solid #5d5668; background:rgba(5,5,8,.9); box-shadow:0 3px 12px rgba(0,0,0,.8); }
+    .health-fill { width:100%; height:100%; background:linear-gradient(90deg,#9a4c67,#d99a6a); box-shadow:0 0 8px rgba(217,154,106,.38); }
+
+    .waking-boy { display:none; }
+
+    .game-active { background:#05050a; }
+    .game-active::before { background:rgba(0,0,0,.82); }
+    .game-active .backdrop { background:#05050a; }
+    .game-active .title,
+    .game-active .roof-drops,
+    .game-active .vault,
+    .game-active .moth,
+    .game-active .light { display:none; }
+    .game-active .ground { bottom:-13%; height:36%; background:linear-gradient(155deg,#0e0d12 0 35%,#050509 36% 70%,#0b0a10); }
+    .game-active .ground::after { background:#16141c; }
+    .game-active .hero { display:none; }
+    .game-active .waking-boy { display:block; position:absolute; z-index:8; left:50%; bottom:14%; width:132px; height:82px; transform:translateX(-50%) scale(.82); transform-origin:center bottom; animation:wake-up 2.4s ease-out both; filter:drop-shadow(0 14px 12px rgba(0,0,0,.82)); }
+    .waking-boy::after { content:""; position:absolute; z-index:-1; left:-20%; bottom:-8px; width:140%; height:18px; border-radius:50%; background:rgba(216,197,255,.1); filter:blur(8px); }
+    .boy-body { position:absolute; left:36px; bottom:0; width:76px; height:45px; border-radius:55% 58% 32% 25%; background:#51485a; box-shadow:inset 12px -8px 18px #25212e; transform:rotate(-4deg); }
+    .boy-head { position:absolute; z-index:2; left:14px; bottom:24px; width:49px; height:54px; border-radius:48% 48% 44% 46%; background:#b6a99f; box-shadow:inset -8px -5px 12px rgba(67,57,66,.38),0 0 16px rgba(216,197,255,.1); transform-origin:70% 80%; animation:boy-blink 2.4s ease-out both; }
+    .boy-hair { position:absolute; left:-4px; top:-7px; width:46px; height:30px; border-radius:70% 48% 35% 25%; background:#302934; clip-path:polygon(0 22%,25% 0,52% 20%,73% 4%,100% 28%,88% 72%,66% 58%,49% 100%,31% 60%,8% 84%); }
+    .boy-blanket { position:absolute; z-index:3; left:2px; bottom:-2px; width:122px; height:34px; border-radius:70% 60% 20% 30%; background:#292535; clip-path:polygon(0 38%,18% 15%,45% 9%,68% 20%,100% 0,91% 100%,8% 92%); box-shadow:inset 0 -8px 12px #17151e; }
+    .boy-arm { position:absolute; z-index:4; left:56px; bottom:15px; width:43px; height:12px; border-radius:12px; background:#a99b91; transform:rotate(-18deg); transform-origin:left center; }
+
+    .waking-boy.standing { width:132px; height:180px; bottom:13%; transform:translateX(-50%) scale(.82); transform-origin:center bottom; animation:none; }
+    .waking-boy.standing .boy-blanket { display:none; }
+    .waking-boy.standing .boy-body { left:36px; bottom:0; width:62px; height:112px; border-radius:42% 42% 18% 18%; background:#51485a; transform:rotate(0); box-shadow:inset 10px -8px 18px #25212e; }
+    .waking-boy.standing .boy-body::before,
+    .waking-boy.standing .boy-body::after { content:""; position:absolute; bottom:-18px; width:17px; height:38px; border-radius:3px 3px 7px 7px; background:#25212e; }
+    .waking-boy.standing .boy-body::before { left:10px; }
+    .waking-boy.standing .boy-body::after { right:10px; }
+    .waking-boy.standing .boy-head { left:40px; bottom:112px; width:49px; height:54px; transform:rotate(0); animation:none; }
+    .waking-boy.standing .boy-arm { left:23px; bottom:72px; width:72px; height:12px; border-radius:12px; transform:rotate(-8deg); }
+    .waking-boy.standing .boy-arm::after { content:""; position:absolute; right:-8px; top:-2px; width:17px; height:16px; border-radius:50%; background:#a99b91; }
+    .waking-boy.standing.moving-left .boy-arm { transform:rotate(8deg); }
+    .waking-boy.standing.moving-right .boy-arm { transform:rotate(-8deg); }
+    .waking-boy.standing.moving-left .boy-body,
+    .waking-boy.standing.moving-right .boy-body { animation:walk-bob .32s ease-in-out infinite alternate; }
+
+    @keyframes walk-bob { to { transform:translateY(-3px) rotate(.8deg); } }
+    @keyframes wake-up { 0%{transform:translateX(-50%) scale(.82) rotate(-3deg)} 45%{transform:translateX(-50%) scale(.82) rotate(-1deg) translateY(-3px)} 100%{transform:translateX(-50%) scale(.82) rotate(0)} }
+    @keyframes boy-blink { 0%,35%{transform:rotate(-6deg)} 65%{transform:rotate(3deg)} 100%{transform:rotate(0)} }
+    .game-active .head,
+    .game-active .body,
+    .game-active .cape,
+    .game-active .legs,
+    .game-active .sword { filter:brightness(.7) sepia(.12) saturate(.8); }
+    .game-active .health-bar { display:block; }
+  </style>
+</head>
+<body>
+  <main class="cave">
+    <div class="backdrop"></div>
+    <div class="title"><h1>Echo<br>Cavern</h1><p>Chapter I · The Descent</p><button class="start-game" type="button">Start Game</button></div>
+    <div class="roof-drops"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="vault"></div>
+    <div class="light"></div>
+    <div class="moth m1"></div><div class="moth m2"></div><div class="moth m3"></div>
+    <div class="hero">
+      <div class="cape"></div><div class="legs"></div>
+      <div class="body"></div><div class="head"><div class="hair"></div></div>
+      <div class="sword"></div>
+    </div>
+    <div class="waking-boy" aria-label="A small boy waking up in the cave">
+      <div class="boy-blanket"></div><div class="boy-body"></div><div class="boy-arm"></div>
+      <div class="boy-head"><div class="boy-hair"></div></div>
+    </div>
+    <div class="ground"></div>
+    <div class="health-bar"><span>Health</span><div class="health-track"><div class="health-fill"></div></div></div>
+    <div class="controls"><b>A</b><b>D</b> Move &nbsp;&nbsp; <b>Space</b> Jump</div>
+  </main>
+  <script>
+    const startButton = document.querySelector('.start-game');
+    const boy = document.querySelector('.waking-boy');
+    const heldKeys = new Set();
+    let movementEnabled = false;
+    let boyX = window.innerWidth / 2;
+
+    startButton.addEventListener('click', () => {
+      document.body.classList.add('game-active');
+      boyX = window.innerWidth / 2;
+
+      window.setTimeout(() => {
+        boy.classList.add('standing');
+        boy.style.left = `${boyX}px`;
+        movementEnabled = true;
+      }, 2400);
+    });
+
+    window.addEventListener('keydown', (event) => {
+      if (!movementEnabled) return;
+      const key = event.key.toLowerCase();
+      if (key === 'a' || key === 'd') {
+        heldKeys.add(key);
+        event.preventDefault();
+      }
+    });
+
+    window.addEventListener('keyup', (event) => {
+      heldKeys.delete(event.key.toLowerCase());
+    });
+
+    window.addEventListener('resize', () => {
+      boyX = Math.max(55, Math.min(window.innerWidth - 55, boyX));
+      if (movementEnabled) boy.style.left = `${boyX}px`;
+    });
+
+    let previousTime = performance.now();
+    function moveBoy(currentTime) {
+      const deltaSeconds = Math.min((currentTime - previousTime) / 1000, 0.05);
+      previousTime = currentTime;
+
+      if (movementEnabled) {
+        let direction = 0;
+        if (heldKeys.has('a')) direction -= 1;
+        if (heldKeys.has('d')) direction += 1;
+
+        if (direction !== 0) {
+          boyX += direction * 220 * deltaSeconds;
+          boyX = Math.max(55, Math.min(window.innerWidth - 55, boyX));
+          boy.style.left = `${boyX}px`;
+          boy.style.transform = `translateX(-50%) scale(.82)${direction < 0 ? ' scaleX(-1)' : ''}`;
+          boy.classList.toggle('moving-left', direction < 0);
+          boy.classList.toggle('moving-right', direction > 0);
+        } else {
+          boy.classList.remove('moving-left', 'moving-right');
+        }
+      }
+
+      requestAnimationFrame(moveBoy);
+    }
+    requestAnimationFrame(moveBoy);
+  </script>
+</body>
+</html>
