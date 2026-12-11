@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Launch Echo Cavern",
+      "request": "launch",
+      "type": "pwa-chrome",
+      "url": "http://localhost:4173",
+      "webRoot": "${workspaceFolder}",
+      "sourceMaps": false
+    }
+  ]
+}
