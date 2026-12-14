@@ -22,6 +22,25 @@ This file contains the prompts used for this project.
 - **Prompt 18:** Open a new port
 - **Prompt 19:** Send alll promts to README.md and record it live with each new prompt
 - **Prompt 20:** Make after dying create a death screen with the warrior girl kneeling as a knight in a spotlite above her with a button saying "Continue?" reseting all shard progress
+- **Prompt 21:** Send alll promts to README.md and record it live with each new prompt
+- **Prompt 22:** Open my website
+- **Prompt 23:** Make the rooms transition with a black screen fading into the next room and have each room require you to go fully right to enter a new room
+- **Prompt 24:** Remove the ablity of enemies attacking you in spawn/ spread enemies apart
+- **Prompt 25:** Make the death screen look more accuratly like the character one one knee with a sword using Kneel.jpg as a reference
+- **Prompt 26:** Fix all invullrablity frames on character and enemies
+- **Prompt 27:** Add bloodlust bar at 0% when starting the game and when dealing damage to an enemy bloodlust increases. With max bloodlust the screen will flash red using Fever.png as a reference, it should ripple like a heartbeat
+- **Prompt 28:** Fix Fever.png to fit the screen and make the hot key for bloodlust "J" shoot a fireball-like projectile
+- **Prompt 29:** When hitting show hitboxes, make sure every last thing in the game has a hit/hurt box
+- **Prompt 30:** Make Fever.png flash red and make Bloodlust blood red
+- **Prompt 31:** Revamp the entire map layout as a linear gauntlet with tighter combat spaces
+- **Prompt 32:** Replace Fever.png with Fever2.jpg
+- **Prompt 33:** Add a pause and Return to Home screen button in the top-right corner
+- **Prompt 34:** Make the Fever red flashing effect last for 2 seconds
+- **Prompt 35:** Change the player projectile name to fireball
+- **Prompt 36:** Add a Fireblast special attack on F that deals 25% more damage than Fireball and fires a medium-sized projectile
+- **Prompt 37:** Make Fireblast require 25% of the Bloodlust bar
+- **Prompt 38:** Fix code problems including boss enraged damage locks, enemy defeat handling, and pause/restart labels
+- **Prompt 39:** Send the bugs found and repairs applied to the Debug Console
 
 ## Live Prompt Logging
 
