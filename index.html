@@ -32,6 +32,13 @@
     #debugLegend.show{display:grid}.debugKey{width:18px;height:8px;border:2px solid}.debugKey.player{border-color:#86c9ef}.debugKey.enemy{border-color:#ef8aa2}.debugKey.attack{border-color:#b8ec83}.debugKey.fireball{border-color:#ffc56f}.debugKey.platform{border-color:#a0bee1}.debugKey.trigger{border-color:#e0c278}.debugKey.hazard{border-color:#ef6978}
     .overlay{position:fixed;z-index:10;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 50% 45%,rgba(37,42,69,.82),rgba(8,7,19,.98) 70%)}
     .overlay.hidden{display:none}
+    #loading{z-index:20}
+    #loading .menuCard{width:min(620px,88vw)}
+    #loading .subtitle{margin-bottom:20px}
+    .loadingTrack{width:min(360px,78vw);height:8px;margin:0 auto;border:1px solid #7789a8;background:rgba(10,10,24,.82);box-shadow:0 0 18px rgba(154,174,190,.15)}
+    #loadingProgress{width:100%;height:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#7789a8,#d9e8db);animation:loading-fill 1.5s linear forwards}
+    @keyframes loading-fill{to{transform:scaleX(1)}}
+    #loadingMessage{margin:14px 0 0;color:#98a6ba;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
     #death{background:radial-gradient(circle at 50% 36%,rgba(158,174,170,.18),rgba(18,18,34,.78) 28%,rgba(6,6,15,.98) 72%)}
     .deathCard{width:min(620px,88vw);display:flex;flex-direction:column;align-items:center}
     .spotlight{position:absolute;bottom:0;width:360px;height:68%;clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);background:linear-gradient(180deg,rgba(215,226,210,.22),rgba(154,176,167,.08) 72%,transparent);filter:blur(.2px);opacity:.95}
@@ -115,7 +122,16 @@
         <label><input type="checkbox" id="showHitboxes">Show all hitboxes and hurtboxes</label>
       </div>
       <button id="start" disabled>Loading Game…</button>
-      <div class="controls"><span><b>A D</b> MOVE</span><span><b>SPACE</b> JUMP</span><span><b>M1</b> SLASH</span><span><b>J</b> BLOODLUST</span><span><b>F</b> FIREBLAST</span><span><b>H</b> HEAL</span><span><b>SHIFT</b> DASH</span></div>
+      <div class="controls"><span><b>A D</b> MOVE</span><span><b>SPACE</b> JUMP</span><span><b>M1</b> SLASH</span><span><b>E</b> BLOODLUST</span><span><b>F</b> FIREBLAST</span><span><b>H</b> HEAL</span><span><b>SHIFT</b> DASH</span></div>
+    </div>
+  </div>
+  <div class="overlay hidden" id="loading" role="status" aria-live="polite">
+    <div class="menuCard">
+      <div class="crest"></div>
+      <h1>Descending<span>Into the Cavern</span></h1>
+      <p class="subtitle">THE DEEP IS CALLING</p>
+      <div class="loadingTrack" aria-hidden="true"><div id="loadingProgress"></div></div>
+      <p id="loadingMessage">Preparing your descent</p>
     </div>
   </div>
   <div class="overlay hidden" id="pauseMenu">
@@ -157,7 +173,7 @@
   </div>
   <div id="touch">
     <div class="touchCluster"><div class="touchButton" data-key="left">◀</div><div class="touchButton" data-key="right">▶</div></div>
-    <div class="touchCluster"><div class="touchButton" data-key="jump">▲</div><div class="touchButton" data-key="slash">✦</div><div class="touchButton" data-key="bloodlust" style="color:#e49a72">J</div><div class="touchButton" data-key="fireblast" style="color:#ff9a72">F</div><div class="touchButton" data-key="heal" style="color:#b7dbca">H</div></div>
+    <div class="touchCluster"><div class="touchButton" data-key="jump">▲</div><div class="touchButton" data-key="slash">✦</div><div class="touchButton" data-key="bloodlust" style="color:#e49a72">E</div><div class="touchButton" data-key="fireblast" style="color:#ff9a72">F</div><div class="touchButton" data-key="heal" style="color:#b7dbca">H</div></div>
   </div>
   <div id="debugLegend">
     <span class="debugKey player"></span><span>PLAYER HURTBOX</span>
@@ -175,6 +191,9 @@
       'Enemy defeat handling now normalizes health to zero before effect and Bloodlust rewards.',
       'Pause, resume, return home, and continue controls now reset labels and visibility consistently.',
       'Fireblast spends 25% Bloodlust and enforces a 1.1-second cooldown.',
+      'Fireball and Fireblast spend Bloodlust using the correct cooldown state.',
+      'Consumed projectiles stop after the first enemy hit.',
+      'Held input is cleared when resetting or leaving the page.',
       'Fever flash timer and 2-second duration are reset by the game reset function.',
       'Fireball and boss projectiles use separate collision and rendering paths.',
       'JavaScript syntax and static asset references were verified.'
@@ -201,7 +220,7 @@
       startButton.textContent='Loading Failed';
       console.error('[ECHO CAVERN] Public asset loading failed:',error);
     });
-    let playing=false,last=performance.now(),camera=0,shake=0,won=false;
+    let playing=false,loading=false,last=performance.now(),camera=0,shake=0,won=false;
     let showHitboxes=false,slashHeld=false,dashHeld=false,fireblastHeld=false;
     const SLASH_DURATION=.55;
     const SLASH_COOLDOWN=.54;
@@ -211,7 +230,7 @@
     const DASH_COOLDOWN=.8;
     const WALK_ACCELERATION=1800*.85,WALK_MAX_SPEED=210*.85;
     const HEAL_DURATION=.6;
-    const HEAL_COOLDOWN=9;
+    const HEAL_COOLDOWN=4.5;
     const SHARD_GOAL=50;
     const ROOM_WIDTH=520;
     const player={x:120,y:420,vx:0,vy:0,w:28,h:48,hp:5,face:1,on:false,inv:0,attack:0,slashCooldown:0,dash:0,dashCooldown:0,walk:0,shards:0,bloodlust:0,feverFlash:0,awakened:false,bloodlustCooldown:0,healCooldown:0,heal:0,fireblastCooldown:0,respawnX:120,respawnY:420};
@@ -301,9 +320,7 @@
       const awakened=preserveAwakening?player.awakened:false;
       const shardCount=preserveProgress?player.shards:0;
       Object.assign(player,{x:120,y:420,vx:0,vy:0,hp:5,face:1,inv:0,attack:0,slashCooldown:0,dash:0,dashCooldown:0,walk:0,shards:shardCount,bloodlust:0,feverFlash:0,awakened,bloodlustCooldown:0,healCooldown:0,heal:0,fireblastCooldown:0,respawnX:120,respawnY:420});
-      slashHeld=false;
-      dashHeld=false;
-      fireblastHeld=false;
+      clearInputState();
       if(!preserveProgress)shards.forEach(s=>s.v=false);
       shardEl.textContent=shardCount;
       createEnemyLayout();
@@ -311,7 +328,32 @@
       boss=preserveProgress&&shardCount>=SHARD_GOAL?{x:2460,y:410,w:90,h:80,hp:30,phase:0,hit:0,vx:-40,shotCooldown:1,summoned:false}:null;
       updateHealth();updateBloodlust();updateFever(0);
     }
-    function start(){reset();document.getElementById('menu').classList.add('hidden');document.getElementById('pauseMenu').classList.add('hidden');document.getElementById('win').classList.add('hidden');document.getElementById('pauseButton').textContent='Pause';document.getElementById('pauseButton').classList.remove('hidden');document.getElementById('topHomeButton').classList.remove('hidden');playing=true}
+    function clearInputState(){
+      for(const key of Object.keys(keys))keys[key]=false;
+      for(const key of Object.keys(touch))touch[key]=false;
+      slashHeld=false;
+      dashHeld=false;
+      fireblastHeld=false;
+    }
+    function start(){
+      if(playing||loading)return;
+      loading=true;
+      startButton.disabled=true;
+      document.getElementById('menu').classList.add('hidden');
+      document.getElementById('loading').classList.remove('hidden');
+      window.setTimeout(()=>{
+        reset();
+        document.getElementById('pauseMenu').classList.add('hidden');
+        document.getElementById('win').classList.add('hidden');
+        document.getElementById('loading').classList.add('hidden');
+        document.getElementById('pauseButton').textContent='Pause';
+        document.getElementById('pauseButton').classList.remove('hidden');
+        document.getElementById('topHomeButton').classList.remove('hidden');
+        startButton.disabled=false;
+        loading=false;
+        playing=true;
+      },1500);
+    }
     document.getElementById('start').onclick=start;
     document.getElementById('again').onclick=()=>{reset(true,true);document.getElementById('menu').classList.add('hidden');document.getElementById('pauseMenu').classList.add('hidden');document.getElementById('win').classList.add('hidden');document.getElementById('pauseButton').textContent='Pause';document.getElementById('pauseButton').classList.remove('hidden');document.getElementById('topHomeButton').classList.remove('hidden');playing=true};
     function pauseGame(){
@@ -363,6 +405,7 @@
     addEventListener('keydown',e=>{
       const key=e.key.toLowerCase();
       if(key==='escape'||key==='p'){
+        if(e.repeat){e.preventDefault();return}
         const pauseMenu=document.getElementById('pauseMenu');
         if(pauseMenu.classList.contains('hidden'))pauseGame();
         else resumeGame();
@@ -372,6 +415,8 @@
       keys[key]=true;if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(key))e.preventDefault();
     });
     addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+    addEventListener('blur',clearInputState);
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInputState()});
     canvas.addEventListener('mousedown',e=>{
       if(e.button===0){
         e.preventDefault();
@@ -555,13 +600,13 @@
           toast('25% BLOODLUST REQUIRED');
         }
       }
-      if(down('j','bloodlust')&&player.bloodlustCooldown<=0){
+      if(down('e','bloodlust')&&player.bloodlustCooldown<=0){
         if(player.bloodlust>=15){
           player.bloodlust-=15;
           player.bloodlustCooldown=.42;
           fireballs.push({x:player.x+player.w/2+player.face*18,y:player.y+24,vx:player.face*520,life:1.8,r:12});
           updateBloodlust();
-          toast('BLOODLUST');
+          toast('FIREBALL');
         }else{
           player.bloodlustCooldown=.25;
           toast('NOT ENOUGH BLOODLUST');
@@ -686,6 +731,7 @@
               burst(bossCenter,boss.y+boss.h/2,40,'#e4edbd');
               toast('THE HEART IS FREE');
               setTimeout(()=>{
+                if(!won)return;
                 document.getElementById('win').classList.remove('hidden');
                 document.getElementById('pauseButton').classList.add('hidden');
                 document.getElementById('topHomeButton').classList.add('hidden');
@@ -693,19 +739,20 @@
             }
           }
         }
-        if(rect(player,boss)&&player.inv<=0)hurt();
+        if(boss.hp>0&&rect(player,boss)&&player.inv<=0)hurt();
       }
       for(const fireball of fireballs){
         fireball.x+=fireball.vx*dt;
         fireball.life-=dt;
         for(const e of enemies){
+          if(fireball.life<=0)break;
           if(e.hp<=0||e.room!==currentRoom)continue;
           if(ellipseRectCollides(fireball.x,fireball.y,fireball.r,fireball.r*.72,e)){
             fireball.life=0;
             if(damageEnemy(e,2,e.x+e.w/2,e.y+e.h/2))e.vx=-fireball.vx*.12;
           }
         }
-        if(boss&&boss.hp>0&&(boss.inv||0)<=0&&currentRoom===4&&ellipseRectCollides(fireball.x,fireball.y,fireball.r,fireball.r*.72,boss)){
+        if(fireball.life>0&&boss&&boss.hp>0&&(boss.inv||0)<=0&&currentRoom===4&&ellipseRectCollides(fireball.x,fireball.y,fireball.r,fireball.r*.72,boss)){
           boss.hp-=2;
           boss.hit=.22;
           boss.inv=.28;
@@ -719,6 +766,7 @@
             burst(boss.x+boss.w/2,boss.y+boss.h/2,40,'#e4edbd');
             toast('THE HEART IS FREE');
             setTimeout(()=>{
+              if(!won)return;
               document.getElementById('win').classList.remove('hidden');
               document.getElementById('pauseButton').classList.add('hidden');
               document.getElementById('topHomeButton').classList.add('hidden');
@@ -730,13 +778,14 @@
         fireblast.x+=fireblast.vx*dt;
         fireblast.life-=dt;
         for(const e of enemies){
+          if(fireblast.life<=0)break;
           if(e.hp<=0||e.room!==currentRoom)continue;
           if(ellipseRectCollides(fireblast.x,fireblast.y,fireblast.r,fireblast.r*.72,e)){
             fireblast.life=0;
             if(damageEnemy(e,2.5,e.x+e.w/2,e.y+e.h/2))e.vx=-fireblast.vx*.1;
           }
         }
-        if(boss&&boss.hp>0&&(boss.inv||0)<=0&&currentRoom===4&&ellipseRectCollides(fireblast.x,fireblast.y,fireblast.r,fireblast.r*.72,boss)){
+        if(fireblast.life>0&&boss&&boss.hp>0&&(boss.inv||0)<=0&&currentRoom===4&&ellipseRectCollides(fireblast.x,fireblast.y,fireblast.r,fireblast.r*.72,boss)){
           boss.hp-=2.5;
           boss.hit=.28;
           boss.inv=.32;
@@ -750,6 +799,7 @@
             burst(boss.x+boss.w/2,boss.y+boss.h/2,40,'#e4edbd');
             toast('THE HEART IS FREE');
             setTimeout(()=>{
+              if(!won)return;
               document.getElementById('win').classList.remove('hidden');
               document.getElementById('pauseButton').classList.add('hidden');
               document.getElementById('topHomeButton').classList.add('hidden');

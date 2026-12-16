@@ -44,6 +44,10 @@ This file contains the prompts used for this project.
 - **Prompt 40:** Make the public server let anyone entering it see the game
 - **Prompt 41:** Fully load the game in the public server
 - **Prompt 42:** Change the attack button to Mouse 1
+- **Prompt 43:** Change heal cooldown to 4.5 seconds
+- **Prompt 44:** Create a loading in game screen after hitting descend in the title screen
+- **Prompt 45:** Change j keybind to e
+- **Prompt 46:** Fix any and all bugs in the code
 
 ## Live Prompt Logging
 
