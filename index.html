@@ -115,7 +115,7 @@
         <label><input type="checkbox" id="showHitboxes">Show all hitboxes and hurtboxes</label>
       </div>
       <button id="start" disabled>Loading Game…</button>
-      <div class="controls"><span><b>A D</b> MOVE</span><span><b>SPACE</b> JUMP</span><span><b>K</b> SLASH</span><span><b>J</b> BLOODLUST</span><span><b>F</b> FIREBLAST</span><span><b>H</b> HEAL</span><span><b>SHIFT</b> DASH</span></div>
+      <div class="controls"><span><b>A D</b> MOVE</span><span><b>SPACE</b> JUMP</span><span><b>M1</b> SLASH</span><span><b>J</b> BLOODLUST</span><span><b>F</b> FIREBLAST</span><span><b>H</b> HEAL</span><span><b>SHIFT</b> DASH</span></div>
     </div>
   </div>
   <div class="overlay hidden" id="pauseMenu">
@@ -372,6 +372,17 @@
       keys[key]=true;if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(key))e.preventDefault();
     });
     addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+    canvas.addEventListener('mousedown',e=>{
+      if(e.button===0){
+        e.preventDefault();
+        touch.slash=true;
+      }
+    });
+    canvas.addEventListener('mouseup',e=>{
+      if(e.button===0)touch.slash=false;
+    });
+    canvas.addEventListener('mouseleave',()=>touch.slash=false);
+    canvas.addEventListener('contextmenu',e=>e.preventDefault());
     for(const b of document.querySelectorAll('.touchButton')){
       const k=b.dataset.key;
       b.addEventListener('pointerdown',e=>{e.preventDefault();touch[k]=true});

@@ -43,6 +43,7 @@ This file contains the prompts used for this project.
 - **Prompt 39:** Send the bugs found and repairs applied to the Debug Console
 - **Prompt 40:** Make the public server let anyone entering it see the game
 - **Prompt 41:** Fully load the game in the public server
+- **Prompt 42:** Change the attack button to Mouse 1
 
 ## Live Prompt Logging
 
