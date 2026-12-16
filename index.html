@@ -33,21 +33,24 @@
     .deathCard{width:min(620px,88vw);display:flex;flex-direction:column;align-items:center}
     .spotlight{position:absolute;bottom:0;width:360px;height:68%;clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);background:linear-gradient(180deg,rgba(215,226,210,.22),rgba(154,176,167,.08) 72%,transparent);filter:blur(.2px);opacity:.95}
     .kneelingWarrior{position:absolute;bottom:72px;width:210px;height:230px;z-index:2;filter:drop-shadow(0 18px 12px rgba(0,0,0,.75))}
-    .kneelingHead{position:absolute;left:111px;top:25px;width:46px;height:51px;border-radius:48% 48% 42% 42%;background:linear-gradient(90deg,#7a6658 0 24%,#c9bea8 25% 70%,#695a55 71%);transform:rotate(24deg);box-shadow:inset 5px 0 9px rgba(238,235,212,.12)}
-    .kneelingHead:before{content:"";position:absolute;left:-8px;top:-11px;width:58px;height:28px;border-radius:70% 55% 20% 20%;background:linear-gradient(135deg,#171829 20%,#35364e 70%,#171829);transform:rotate(-4deg);box-shadow:-7px 10px 0 -3px #1b1c2e}
-    .kneelingTorso{position:absolute;left:66px;top:64px;width:82px;height:104px;clip-path:polygon(30% 0,78% 5%,100% 92%,55% 100%,8% 82%,0 24%);background:linear-gradient(105deg,#171829 0 28%,#444960 29% 52%,#24273e 53% 78%,#11121f 79%);transform:rotate(8deg);box-shadow:inset 12px 0 14px rgba(168,186,181,.12)}
-    .kneelingCape{position:absolute;left:48px;top:78px;width:94px;height:128px;clip-path:polygon(18% 0,62% 10%,100% 82%,80% 100%,8% 88%,0 38%);background:linear-gradient(105deg,#641f33,#a43b4f 48%,#3d1728);transform:rotate(-18deg);opacity:.88}
+    .kneelingHead{position:absolute;left:112px;top:28px;width:40px;height:43px;border-radius:48% 48% 42% 42%;background:linear-gradient(90deg,#9c7d68 0 20%,#ddd5bf 32% 72%,#c2a78d 100%);transform:rotate(24deg);box-shadow:inset 5px 0 9px rgba(238,235,212,.12)}
+    .kneelingHead:before{content:"";position:absolute;left:-5px;top:-8px;width:49px;height:25px;border-radius:70% 55% 20% 20%;background:linear-gradient(135deg,#151728 20%,#34364f 70%,#171829);transform:rotate(-4deg);box-shadow:-6px 12px 0 -3px #171829,7px 12px 0 -4px #171829}
+    .kneelingHead:after{content:"";position:absolute;left:6px;top:19px;width:6px;height:3px;background:#25243a;box-shadow:13px 0 #25243a,6px 6px 0 -1px #b98b68}
+    .kneelingTorso{position:absolute;left:66px;top:64px;width:82px;height:104px;clip-path:polygon(30% 0,78% 5%,100% 92%,55% 100%,8% 82%,0 24%);background:linear-gradient(105deg,#171829 0 18%,#555b70 19% 34%,#30344d 35% 58%,#252940 59% 78%,#151728 79%);transform:rotate(8deg);box-shadow:inset 12px 0 14px rgba(168,186,181,.12)}
+    .kneelingTorso:before{content:"";position:absolute;left:8px;top:45px;width:66px;height:8px;background:linear-gradient(#d1a05d 0 30%,#b9c7b5 31% 70%,#d1a05d 71%);transform:rotate(-3deg)}
+    .kneelingTorso:after{content:"";position:absolute;left:34px;top:31px;width:13px;height:13px;background:#d6c98f;transform:rotate(45deg);box-shadow:0 0 0 3px #30344d}
+    .kneelingCape{position:absolute;left:48px;top:78px;width:94px;height:128px;clip-path:polygon(18% 0,62% 10%,100% 82%,80% 100%,8% 88%,0 38%);background:linear-gradient(105deg,#171829,#34364f 48%,#1f2034);transform:rotate(-18deg);opacity:.88}
     .kneelingArmNear,.kneelingArmFar{position:absolute;z-index:4;border-radius:18px}
-    .kneelingArmNear{left:92px;top:87px;width:23px;height:92px;background:linear-gradient(90deg,#9d816b,#d1c7ad 58%,#71665e);transform:rotate(34deg);transform-origin:top center}
-    .kneelingArmNear:after{content:"";position:absolute;left:-4px;bottom:-15px;width:30px;height:18px;border-radius:50%;background:#9d816b}
-    .kneelingArmFar{left:134px;top:82px;width:18px;height:78px;background:#777469;transform:rotate(-24deg);transform-origin:top center;opacity:.88}
+    .kneelingArmNear{left:92px;top:87px;width:23px;height:92px;background:linear-gradient(90deg,#55586d 0 45%,#a4b4a5 46% 75%,#c0bda8);transform:rotate(34deg);transform-origin:top center}
+    .kneelingArmNear:after{content:"";position:absolute;left:-4px;bottom:-15px;width:30px;height:18px;border-radius:50%;background:#9d7d67}
+    .kneelingArmFar{left:134px;top:82px;width:18px;height:78px;background:linear-gradient(90deg,#55586d 0 55%,#a4b4a5 56%);transform:rotate(-24deg);transform-origin:top center;opacity:.88}
     .kneelingLegLeft,.kneelingLegRight,.kneelingBootLeft,.kneelingBootRight{position:absolute;z-index:3}
     .kneelingLegLeft{left:34px;top:158px;width:94px;height:34px;border-radius:22px;background:linear-gradient(90deg,#171829,#383b52);transform:rotate(-7deg)}
     .kneelingBootLeft{left:13px;top:174px;width:82px;height:30px;clip-path:polygon(16% 0,100% 18%,100% 72%,76% 100%,0 100%);background:linear-gradient(90deg,#121321,#30334c);transform:rotate(-3deg)}
     .kneelingLegRight{left:120px;top:150px;width:40px;height:62px;border-radius:18px;background:linear-gradient(90deg,#24263d,#171829);transform:rotate(28deg);transform-origin:top center}
     .kneelingBootRight{left:130px;top:198px;width:58px;height:22px;border-radius:18px 10px 8px 18px;background:#171829;transform:rotate(-2deg)}
-    .kneelingSword{position:absolute;z-index:5;left:149px;bottom:-8px;width:12px;height:205px;background:linear-gradient(90deg,#6f7a7b,#edf2e5 48%,#8e9b99 52%,#667071);clip-path:polygon(50% 0,100% 10%,78% 86%,50% 100%,22% 86%,0 10%);transform:rotate(7deg);transform-origin:bottom center;filter:drop-shadow(0 0 8px rgba(206,220,210,.34))}
-    .kneelingSword:before{content:"";position:absolute;left:-20px;top:146px;width:50px;height:10px;border-radius:3px;background:linear-gradient(90deg,#816b4e,#d7d1b5,#816b4e);box-shadow:0 8px 0 -2px #25283a}
+    .kneelingSword{position:absolute;z-index:5;left:149px;bottom:-8px;width:10px;height:205px;background:linear-gradient(90deg,#8e9b99,#dce7dc 48%,#a4b4a5 52%,#667071);clip-path:polygon(50% 0,100% 10%,78% 86%,50% 100%,22% 86%,0 10%);transform:rotate(7deg);transform-origin:bottom center;filter:drop-shadow(0 0 8px rgba(206,220,210,.34))}
+    .kneelingSword:before{content:"";position:absolute;left:-20px;top:146px;width:50px;height:10px;border-radius:3px;background:linear-gradient(90deg,#9c7a4c,#d1a05d,#9c7a4c);box-shadow:0 8px 0 -2px #25283a}
     #death h1{position:relative;z-index:4;margin:0 0 8px;font-size:clamp(44px,8vw,82px)}
     #death .subtitle{position:relative;z-index:4;margin:22px 0 290px}
     #continueDeath{position:relative;z-index:5}
@@ -188,8 +191,8 @@
     const DASH_SPEED=STUD_SIZE*DASH_DISTANCE_STUDS/DASH_DURATION;
     const DASH_COOLDOWN=.8;
     const WALK_ACCELERATION=1800*.85,WALK_MAX_SPEED=210*.85;
-    const HEAL_DURATION=.65;
-    const HEAL_COOLDOWN=10;
+    const HEAL_DURATION=.6;
+    const HEAL_COOLDOWN=9;
     const SHARD_GOAL=50;
     const ROOM_WIDTH=520;
     const player={x:120,y:420,vx:0,vy:0,w:28,h:48,hp:5,face:1,on:false,inv:0,attack:0,slashCooldown:0,dash:0,dashCooldown:0,walk:0,shards:0,bloodlust:0,feverFlash:0,awakened:false,bloodlustCooldown:0,healCooldown:0,heal:0,fireblastCooldown:0,respawnX:120,respawnY:420};
