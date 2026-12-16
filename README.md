@@ -42,6 +42,7 @@ This file contains the prompts used for this project.
 - **Prompt 38:** Fix code problems including boss enraged damage locks, enemy defeat handling, and pause/restart labels
 - **Prompt 39:** Send the bugs found and repairs applied to the Debug Console
 - **Prompt 40:** Make the public server let anyone entering it see the game
+- **Prompt 41:** Fully load the game in the public server
 
 ## Live Prompt Logging
 

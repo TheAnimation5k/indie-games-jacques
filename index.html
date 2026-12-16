@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <title>Echo Cavern</title>
+  <link rel="preload" href="Fever.png" as="image">
+  <link rel="preload" href="Fever2.jpg" as="image">
+  <link rel="preload" href="Kneel.jpg" as="image">
   <style>
     html,*{box-sizing:border-box}
     :root{color-scheme:dark}
@@ -64,6 +67,7 @@
     button{border:1px solid #8790a5;background:rgba(18,18,35,.86);color:#ececd8;padding:15px 34px;font:18px Georgia,serif;letter-spacing:.08em;cursor:pointer;box-shadow:0 7px 0 #090915,0 12px 28px rgba(0,0,0,.28)}
     button:hover{background:#29304a;transform:translateY(-2px);box-shadow:0 9px 0 #090915,0 14px 28px rgba(0,0,0,.32)}
     button:active{transform:translateY(5px);box-shadow:0 2px 0 #090915}
+    button:disabled{cursor:wait;opacity:.72;transform:none;box-shadow:0 7px 0 #090915}
     #settings{margin:-10px auto 24px;width:min(420px,100%);padding:14px 18px;border:1px solid #50546a;background:rgba(12,12,28,.72);text-align:left}
     #settings h2{margin:0 0 10px;color:#cbd2c4;font-size:13px;letter-spacing:.24em;text-transform:uppercase}
     #settings label{display:flex;align-items:center;gap:10px;color:#bfc7bf;font-size:13px;letter-spacing:.06em;cursor:pointer}
@@ -110,7 +114,7 @@
         <h2>Settings</h2>
         <label><input type="checkbox" id="showHitboxes">Show all hitboxes and hurtboxes</label>
       </div>
-      <button id="start">Descend</button>
+      <button id="start" disabled>Loading Game…</button>
       <div class="controls"><span><b>A D</b> MOVE</span><span><b>SPACE</b> JUMP</span><span><b>K</b> SLASH</span><span><b>J</b> BLOODLUST</span><span><b>F</b> FIREBLAST</span><span><b>H</b> HEAL</span><span><b>SHIFT</b> DASH</span></div>
     </div>
   </div>
@@ -182,6 +186,21 @@
     ctx.imageSmoothingEnabled=false;
     const W=960,H=540,WORLD=2600;
     const keys={},touch={};
+    const publicAssets=['Fever.png','Fever2.jpg','Kneel.jpg'];
+    const startButton=document.getElementById('start');
+    Promise.all(publicAssets.map(src=>new Promise((resolve,reject)=>{
+      const image=new Image();
+      image.onload=resolve;
+      image.onerror=()=>reject(new Error(`Could not load ${src}`));
+      image.src=src;
+    }))).then(()=>{
+      startButton.disabled=false;
+      startButton.textContent='Descend';
+    }).catch(error=>{
+      startButton.disabled=true;
+      startButton.textContent='Loading Failed';
+      console.error('[ECHO CAVERN] Public asset loading failed:',error);
+    });
     let playing=false,last=performance.now(),camera=0,shake=0,won=false;
     let showHitboxes=false,slashHeld=false,dashHeld=false,fireblastHeld=false;
     const SLASH_DURATION=.55;
